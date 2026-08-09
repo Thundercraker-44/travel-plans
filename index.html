@@ -697,6 +697,47 @@
     }
     .map-fallback p { margin: 4px 0; }
     .map-fallback .hint { font-size: 12px; }
+    .amap-config-form {
+      width: min(520px, 100%);
+      margin: 18px auto 0;
+      display: grid;
+      gap: 12px;
+      text-align: left;
+    }
+    .amap-config-form label {
+      display: grid;
+      gap: 6px;
+      color: var(--fg);
+      font-size: 13px;
+      font-weight: 650;
+    }
+    .amap-config-form input {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--fg);
+      padding: 11px 12px;
+      font: inherit;
+    }
+    .amap-config-form input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    .amap-config-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .amap-config-button {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 18px;
+      background: var(--accent);
+      color: #fff;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .amap-config-status { min-height: 20px; color: var(--danger); font-size: 12px; }
 
     /* ===== Day Card ===== */
     .day-card {
@@ -1364,21 +1405,23 @@
   <script>
     // v2.0.5 安全：AMAP_WEB_KEY 不内嵌到 HTML（防 git 泄露）
     // 三种 runtime 注入方式（按优先级）：
-    // 1. URL 加 ?k=YOUR_KEY 参数（如 https://xxx.github.io/.../x.html?k=YOUR_KEY）
-    // 2. localStorage 设置 amap_web_key（持久化，一次设置永久）
+    // 1. URL 加 ?k=YOUR_KEY 参数（兼容旧链接；安全密钥仍从本机读取）
+    // 2. 页面首次填写后写入 localStorage（持久化，一次设置永久）
     // 3. 空 → 地图降级为文字版行程
-    (function injectAmapKey() {
-      if (window.AMAP_KEY) return;  // 已注入
-      // 1. URL 参数 ?k=KEY
-      const urlKey = new URLSearchParams(location.search).get('k');
-      if (urlKey) { window.AMAP_KEY = urlKey; return; }
-      // 2. localStorage
+    (function injectAmapCredentials() {
+      const params = new URLSearchParams(location.search);
+      const urlKey = params.get('k');
+      let localKey = '';
+      let localSecurityCode = '';
       try {
-        const lsKey = localStorage.getItem('amap_web_key');
-        if (lsKey) { window.AMAP_KEY = lsKey; return; }
+        localKey = localStorage.getItem('amap_web_key') || '';
+        localSecurityCode = localStorage.getItem('amap_security_code') || '';
       } catch (e) {}
-      // 3. 空（地图降级文字版）
-      window.AMAP_KEY = "";
+      window.AMAP_KEY = window.AMAP_KEY || urlKey || localKey;
+      window.AMAP_SECURITY_CODE = window.AMAP_SECURITY_CODE || localSecurityCode;
+      if (window.AMAP_SECURITY_CODE) {
+        window._AMapSecurityConfig = { securityJsCode: window.AMAP_SECURITY_CODE };
+      }
     })();
     window.tripData = {
   "$schema": "travel-planner-v2.3",
@@ -5187,16 +5230,55 @@
         });
       }
 
-      function initMap() {
-        if (!window.AMAP_KEY) {
+      function showAmapSetup(message) {
           document.getElementById('map').style.display = 'none';
+          document.querySelectorAll('.map-fallback').forEach(el => el.remove());
           const fb = document.createElement('div');
           fb.className = 'map-fallback';
-          fb.innerHTML = `<p>⚠️ 未配置高德 Web API Key</p>
-            <p class="hint">在 AI Step 7 输出时填入 <code>window.AMAP_KEY</code>，或参见 README 申请（免费）</p>`;
+          fb.innerHTML = `<p><strong>启用高德交互地图</strong></p>
+            <p class="hint">${message || '首次打开需要填写一次。凭据只保存在当前浏览器，不会上传到 GitHub 仓库。'}</p>
+            <div class="amap-config-form">
+              <label>Web 端（JS API）Key
+                <input id="amap-key-input" type="password" autocomplete="off" spellcheck="false" placeholder="不要填写 Web 服务 Key">
+              </label>
+              <label>安全密钥（securityJsCode）
+                <input id="amap-security-input" type="password" autocomplete="off" spellcheck="false" placeholder="填写高德控制台显示的安全密钥">
+              </label>
+              <div class="amap-config-actions">
+                <button type="button" class="amap-config-button" id="amap-save-button">保存并显示地图</button>
+                <span class="amap-config-status" id="amap-config-status" role="status"></span>
+              </div>
+              <p class="hint">换手机、换浏览器或清除浏览器数据后，需要重新填写一次。</p>
+            </div>`;
           const panel = document.getElementById('map-panel');
           const inner = panel && panel.querySelector('.map-panel-inner');
           (inner || panel || document.querySelector('.map-section')).appendChild(fb);
+          const keyInput = document.getElementById('amap-key-input');
+          const securityInput = document.getElementById('amap-security-input');
+          if (window.AMAP_KEY) keyInput.value = window.AMAP_KEY;
+          document.getElementById('amap-save-button').addEventListener('click', () => {
+            const key = keyInput.value.trim();
+            const securityCode = securityInput.value.trim();
+            const status = document.getElementById('amap-config-status');
+            if (!key || !securityCode) {
+              status.textContent = '请把两项都填写完整。';
+              return;
+            }
+            try {
+              localStorage.setItem('amap_web_key', key);
+              localStorage.setItem('amap_security_code', securityCode);
+              status.style.color = 'var(--success)';
+              status.textContent = '已保存在当前浏览器，正在加载地图…';
+              location.reload();
+            } catch (e) {
+              status.textContent = '浏览器禁止本地保存，请允许此网站使用本地存储。';
+            }
+          });
+      }
+
+      function initMap() {
+        if (!window.AMAP_KEY || !window.AMAP_SECURITY_CODE) {
+          showAmapSetup('首次打开需要填写一次。请使用“Web 端（JS API）Key”和与它配套的安全密钥。');
           return;
         }
         const script = document.createElement('script');
@@ -5216,14 +5298,7 @@
           updateMap(currentDay);
         };
         script.onerror = () => {
-          document.getElementById('map').style.display = 'none';
-          const fb = document.createElement('div');
-          fb.className = 'map-fallback';
-          fb.innerHTML = `<p>❌ 高德地图加载失败</p>
-            <p class="hint">请检查 <code>window.AMAP_KEY</code> 是否正确</p>`;
-          const panel = document.getElementById('map-panel');
-          const inner = panel && panel.querySelector('.map-panel-inner');
-          (inner || panel || document.querySelector('.map-section')).appendChild(fb);
+          showAmapSetup('地图加载失败，请重新检查 Web 端（JS API）Key、安全密钥和域名白名单。');
         };
         document.head.appendChild(script);
       }
