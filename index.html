@@ -1263,7 +1263,7 @@
     <header class="hero">
       <h1>库尔勒环线 8 日自驾（四人适老版）</h1>
       <p class="meta">2026-08-13 ~ 2026-08-20 · 7 泊 8 日 · 库尔勒 / 巴音布鲁克 / 库车</p>
-      <p class="summary">4 人同行，其中 1 位 85 岁老人。8 月 13 日约 19:30 在耀东方租车（南环路109号小区）取车，8 月 20 日最晚 14:00 在同址还车。高德实测自驾主线约 1562 公里；揽巡按 95 号、9.5L/100km 预算，油费约 1232 元。</p>
+      <p class="summary">4 人同行，其中 1 位 85 岁老人。常规日约 09:30 出发、20:00 左右晚餐；仅巴音布鲁克因 16:00 入园须 08:00 发车。8 月 13 日约 19:30 在耀东方租车（南环路109号小区）取车，8 月 20 日最晚 14:00 在同址还车。</p>
     </header>
 
     <button class="drawer-toggle" id="drawer-toggle" aria-label="打开行程信息" aria-expanded="false" aria-controls="drawer">
@@ -3822,7 +3822,7 @@
           address: '8/13：华源圣地欣城74号楼；8/14：牧心酒店；8/15–16：库车智慧青年城A区；8/17–19：暂按华源圣地欣城74号楼。',
           why: '全部导航与车程已按高德 POI 重锚。8/17–19只是暂定；若8/13实住体验不合适，需替换库尔勒锚点并重算Day5–8。'
         },
-        vehicle: { name: '2023款大众揽巡330TSI豪华巡逸版', fuel: '95号汽油（以油箱盖和租车合同为准）', official_wltc_l_per_100km: 7.77, trip_budget_l_per_100km: 9.5, fuel_price_budget_cny_per_liter: 8.3, amap_route_driving_km: 1562.5, official_fuel_estimate_liter: 121.4, trip_fuel_budget_liter: 148.4, trip_fuel_budget_cny: 1232 }
+        vehicle: { name: '2023款大众揽巡330TSI豪华巡逸版', fuel: '95号汽油（以油箱盖和租车合同为准）', official_wltc_l_per_100km: 7.77, trip_budget_l_per_100km: 9.5, fuel_price_budget_cny_per_liter: 8.3, amap_route_driving_km: 1783.3, official_fuel_estimate_liter: 138.6, trip_fuel_budget_liter: 169.4, trip_fuel_budget_cny: 1406 }
       });
       const day = n => U.days[n - 1];
       const poi = (n, i, v) => Object.assign(day(n).pois.find(x => x.idx === i), v);
@@ -3845,6 +3845,47 @@
       leg(6,1,2,{duration_min:87,distance_m:76234,description:'华源圣地欣城74号楼 → 大河口游客中心，高德实测约87分钟。',path:[[86.145557,41.699612],[86.704414,41.914572]]}); leg(6,4,5,{duration_min:89,distance_m:83904,description:'餐厅 → 华源圣地欣城74号楼，高德实测约89分钟。',path:[[86.725854,41.908204],[86.145557,41.699612]]}); leg(7,1,2,{duration_min:84,distance_m:79461,description:'华源圣地欣城74号楼 → 罗布人村寨，高德实测约84分钟。',path:[[86.145557,41.699612],[86.113666,41.087802]]}); leg(7,7,8,{duration_min:87,distance_m:80545,description:'罗布人村寨 → 华源圣地欣城74号楼，高德实测约87分钟。',path:[[86.113666,41.087802],[86.145557,41.699612]]});
       poi(8,1,{name:'华源圣地欣城74号楼（暂定）',lng:86.145557,lat:41.699612}); poi(8,2,{note:'按租车合同补油，拍油表与小票；95号预算按8.30元/升，实际以加油机显示价为准。',price:{min:8.3,max:8.3,currency:'CNY',unit:'per_liter',quantity:1,total_min:8.3,total_max:8.3,label:'95号预算单价；实际油量另计',source:'official-site',source_ref:'新疆发改委2026-07-31价格公告'}}); poi(8,3,{name:'耀东方租车（南环路109号小区还车）',lng:86.164017,lat:41.702108}); poi(8,4,{time:'13:25',end_time:'13:45',note:'约13:20到站；13:45前进入候车区域。14:00后不再安排城市游览。'});
       leg(8,1,2,{duration_min:18,distance_m:7166,description:'华源圣地欣城74号楼 → 鑫桥加油站，高德实测约18分钟。',path:[[86.145557,41.699612],[86.184168,41.740377]]}); leg(8,2,3,{duration_min:13,distance_m:5313,description:'鑫桥加油站 → 耀东方租车，高德实测约13分钟。',path:[[86.184168,41.740377],[86.164017,41.702108]]}); leg(8,3,4,{mode:'driving',duration_min:17,distance_m:6758,description:'耀东方租车 → 库尔勒站，高德实测约17分钟；携行李按25分钟预留。',path:[[86.164017,41.702108],[86.196394,41.747620]]});
+      // v3 节奏更新：常规日约09:30出发、20:00左右晚餐；巴音布鲁克16:00入园日仍须08:00发车。
+      poi(3,1,{time:'09:20',duration_min:10,note:'09:30从牧心酒店出发；独库南段是山路，途中按需短停。'}); poi(3,2,{time:'12:00'}); poi(3,3,{time:'13:55'}); poi(3,4,{time:'14:35'}); poi(3,5,{time:'15:35'}); poi(3,6,{time:'17:20',duration_min:130,note:'约17:20入住智慧青年城A区，洗漱休息；19:30左右再去晚餐。'}); poi(3,7,{time:'20:00'}); poi(3,8,{time:'21:35'});
+      // Day 4：克孜尔千佛洞必去；将红石林安排在石窟之后，保留晚间Citywalk。
+      poi(4,1,{time:'09:25',duration_min:5,name:'智慧青年城A区',lng:82.993866,lat:41.702190,note:'09:30出发；带身份证和水。'});
+      poi(4,2,{time:'11:00',duration_min:110,name:'克孜尔千佛洞',lng:82.502624,lat:41.776424,note:'11:00跟官方讲解参观开放洞窟；这是必去项，老人只走中央开放区，遇台阶由一人陪同。'});
+      poi(4,3,{time:'13:20',duration_min:70,name:'克孜尔红石林（自驾近端）',cat:'sight',lng:82.536000,lat:41.928744,next_mode:'driving',note:'石窟后高德约30分钟到达。优先买自驾票，车停核心近端；只看假骆驼守门、近端雅丹与观景台，不走深栈道。票务页现列普通票约20元、自驾游票约30元、区间车约10元，进门前确认票种是否叠加。',why:'不取消千佛洞，也不挤掉晚间Citywalk',price:{min:30,max:50,currency:'CNY',unit:'group',quantity:1,total_min:30,total_max:50,label:'自驾票/门票组合待窗口确认',source:'ctrip-webfetch',source_ref:'去哪儿票务页列门票20、自驾游票30、区间车10'}});
+      poi(4,4,{time:'16:05',duration_min:75,name:'返回智慧青年城A区休息',cat:'hotel',lng:82.993866,lat:41.702190,next_mode:'driving',note:'红石林回住处高德约93分钟；回房补水、简餐、午休至17:20。',why:'给85岁老人留恢复时间',price:{unit:'free',source:'computed',label:'午休'}});
+      poi(4,5,{time:'17:20',duration_min:50,name:'库车王府',cat:'sight',lng:82.920907,lat:41.718795,next_mode:'driving',note:'王府夏季高德显示09:30–20:00；只走龟兹文化展区、王府展区、古城墙近端。',why:'晚间Citywalk的室内起点',price:{min:55,max:55,currency:'CNY',unit:'per_person',quantity:4,total_min:220,total_max:220,label:'窗口票参考',source:'ctrip-webfetch',source_ref:'既有票价参考'}});
+      poi(4,6,{time:'18:15',duration_min:20,name:'库车老城热斯坦广场',cat:'sight',lng:82.930631,lat:41.716573,next_mode:'walking',note:'王府到广场开车约5分钟；只走平整主路并坐下休息。',why:'Citywalk起点',price:{unit:'free',source:'computed',label:'免费'}});
+      poi(4,7,{time:'18:40',duration_min:45,name:'龟兹小巷',cat:'sight',lng:82.937788,lat:41.715543,next_mode:'driving',note:'广场到小巷适老步行约20分钟；主巷短逛后折返，不钻支巷。',why:'控制连续步行量',price:{unit:'free',source:'computed',label:'免费'}});
+      poi(4,8,{time:'19:35',duration_min:75,name:'老城晚餐',cat:'food',lng:82.920102,lat:41.722098,next_mode:'driving',note:'约20:00开餐；给老人配汤面、米饭和少油菜。',why:'按新疆晚餐节奏安排',price:{min:75,max:100,currency:'CNY',unit:'per_person',quantity:4,total_min:300,total_max:400,label:'晚餐',source:'amap-mcp',source_ref:'既有高德餐厅详情'}});
+      day(4).pois.push({idx:9,time:'21:05',name:'返回智慧青年城A区',cat:'hotel',lng:82.993866,lat:41.702190,duration_min:480,note:'晚餐后回住处休息。',why:'结束全天',price:{unit:'free',source:'computed',label:'房费按实际订单'}});
+      day(4).transports=[
+        {from_idx:1,to_idx:2,mode:'driving',duration_min:91,distance_m:82461,description:'智慧青年城A区 → 克孜尔千佛洞，高德实测约91分钟。',path:[[82.993866,41.702190],[82.502624,41.776424]],source:'amap-mcp',fare:{unit:'free',source:'computed',label:'自驾'}},
+        {from_idx:2,to_idx:3,mode:'driving',duration_min:30,distance_m:23862,description:'克孜尔千佛洞 → 克孜尔红石林，高德实测约30分钟。',path:[[82.502624,41.776424],[82.536000,41.928744]],source:'amap-mcp',fare:{unit:'free',source:'computed',label:'自驾'}},
+        {from_idx:3,to_idx:4,mode:'driving',duration_min:93,distance_m:69043,description:'红石林 → 智慧青年城A区，高德实测约93分钟。',path:[[82.536000,41.928744],[82.993866,41.702190]],source:'amap-mcp',fare:{unit:'free',source:'computed',label:'自驾'}},
+        {from_idx:4,to_idx:5,mode:'driving',duration_min:19,distance_m:10016,description:'智慧青年城A区 → 库车王府，高德实测约19分钟。',path:[[82.993866,41.702190],[82.920907,41.718795]],source:'amap-mcp',fare:{unit:'free',source:'computed',label:'自驾'}},
+        {from_idx:5,to_idx:6,mode:'driving',duration_min:5,distance_m:992,description:'库车王府 → 热斯坦广场，高德实测约5分钟。',path:[[82.920907,41.718795],[82.930631,41.716573]],source:'amap-mcp',fare:{unit:'free',source:'computed',label:'自驾'}},
+        {from_idx:6,to_idx:7,mode:'walking',duration_min:20,distance_m:640,description:'热斯坦广场 → 龟兹小巷，适老边走边歇按20分钟。',path:[[82.930631,41.716573],[82.937788,41.715543]],source:'amap-mcp',fare:{unit:'free',source:'computed',label:'步行'}},
+        {from_idx:7,to_idx:8,mode:'driving',duration_min:10,distance_m:1911,description:'龟兹小巷 → 老城晚餐，高德实测约10分钟。',path:[[82.937788,41.715543],[82.920102,41.722098]],source:'amap-mcp',fare:{unit:'free',source:'computed',label:'自驾'}},
+        {from_idx:8,to_idx:9,mode:'driving',duration_min:22,distance_m:8405,description:'晚餐 → 智慧青年城A区，高德实测约22分钟。',path:[[82.920102,41.722098],[82.993866,41.702190]],source:'amap-mcp',fare:{unit:'free',source:'computed',label:'自驾'}}
+      ];
+      poi(5,1,{time:'09:20',duration_min:10,note:'09:30退房出发，午餐打包。'}); poi(5,2,{time:'10:20'}); poi(5,3,{time:'12:15'}); poi(5,4,{time:'17:30',duration_min:120,note:'约17:30抵达华源圣地欣城74号楼；休息、洗漱后约20:00在住处附近晚餐。'});
+      // Day 6：顺时针环博斯腾湖，仅在公开湖岸/停车点短停；遇收费入口即不进入。
+      day(6).theme='顺时针环博斯腾湖：湖岸短停 + 白鹭洲 + 金沙滩';
+      day(6).pois=[
+        {idx:1,time:'09:20',name:'华源圣地欣城74号楼（暂定）',cat:'hotel',lng:86.145557,lat:41.699612,duration_min:10,next_mode:'driving',note:'09:30出发；带路餐、水、折叠坐垫和防晒。',why:'按新疆夏季节奏晚出发',price:{unit:'free',source:'computed',label:'早餐按实际入住'}},
+        {idx:2,time:'11:05',name:'阿洪口外侧湖岸停车点',cat:'rest',lng:86.537645,lat:41.819157,duration_min:30,next_mode:'driving',note:'只在公开湖岸/停车点活动，喝水、如厕、拍照；若必须购买莲海世界等额外门票，直接跳过。',why:'顺时针环湖第一处低强度短停',price:{unit:'free',source:'computed',label:'不进入收费小景点'}},
+        {idx:3,time:'12:25',name:'大河口外侧湖岸 + 路餐',cat:'rest',lng:86.729691,lat:41.910334,duration_min:80,next_mode:'driving',note:'不购买大河口额外景点门票；仅在外围湖岸/停车区短停、路餐和如厕。入口要求购票则折返上环湖路。',why:'湖景与午餐补给',price:{unit:'free',source:'computed',label:'不进入收费小景点'}},
+        {idx:4,time:'14:30',name:'博斯腾湖白鹭洲外侧观景',cat:'sight',type:'outdoor',tags:['户外','观鸟'],lng:86.994093,lat:41.899452,duration_min:40,next_mode:'driving',note:'高德显示08:00–18:00。只走入口外侧/停车点附近平路；如需购票进入即不深入，老人坐下观景。',why:'白鹭洲是环湖主停留点',price:{unit:'free',source:'computed',label:'不进入收费区域'}},
+        {idx:5,time:'17:15',name:'新疆金沙滩旅游度假区公共湖岸 + 简餐',cat:'sight',type:'outdoor',tags:['户外','湖景'],lng:87.159385,lat:42.055160,duration_min:75,next_mode:'driving',note:'高德标注24小时；先以平坦公共湖岸休息、拍照约40分钟，再在附近简餐约35分钟。全程不下水、不走软沙、不购买水上项目。全环湖纯驾驶约6小时17分，此日的晚餐须提前到约18:00，才能在20:40左右回到库尔勒。',why:'环湖东北段核心湖景与返程前补给',price:{unit:'free',source:'computed',label:'不购买额外项目；餐费按现场菜单'}},
+        {idx:6,time:'20:40',name:'返回华源圣地欣城74号楼（暂定）',cat:'hotel',lng:86.145557,lat:41.699612,duration_min:600,note:'金沙滩返程高德约130分钟；到住处后直接休息。',why:'完整环湖日收尾',price:{unit:'free',source:'computed',label:'房费按实际订单'}}
+      ];
+      day(6).transports=[
+        {from_idx:1,to_idx:2,mode:'driving',duration_min:95,distance_m:79542,description:'华源圣地欣城74号楼 → 阿洪口外侧，高德实测约95分钟。',path:[[86.145557,41.699612],[86.537645,41.819157]],source:'amap-mcp',fare:{unit:'free',source:'computed',label:'自驾'}},
+        {from_idx:2,to_idx:3,mode:'driving',duration_min:47,distance_m:29865,description:'阿洪口 → 大河口外侧，高德实测约47分钟。',path:[[86.537645,41.819157],[86.729691,41.910334]],source:'amap-mcp',fare:{unit:'free',source:'computed',label:'自驾'}},
+        {from_idx:3,to_idx:4,mode:'driving',duration_min:43,distance_m:40422,description:'大河口 → 白鹭洲，高德实测约43分钟。',path:[[86.729691,41.910334],[86.994093,41.899452]],source:'amap-mcp',fare:{unit:'free',source:'computed',label:'自驾'}},
+        {from_idx:4,to_idx:5,mode:'driving',duration_min:102,distance_m:95781,description:'白鹭洲 → 金沙滩，高德实测约102分钟；道路以导航当日提示为准。',path:[[86.994093,41.899452],[87.159385,42.055160]],source:'amap-mcp',fare:{unit:'free',source:'computed',label:'自驾'}},
+        {from_idx:5,to_idx:6,mode:'driving',duration_min:130,distance_m:125671,description:'金沙滩 → 华源圣地欣城74号楼，高德实测约130分钟。',path:[[87.159385,42.055160],[86.145557,41.699612]],source:'amap-mcp',fare:{unit:'free',source:'computed',label:'自驾'}}
+      ];
+      poi(7,1,{time:'09:20',duration_min:10,note:'09:30出发；罗布人村寨是高温日，不宜再晚。'}); poi(7,2,{time:'10:55'}); poi(7,8,{time:'18:10',note:'约18:10回华源圣地欣城74号楼；20:00左右在住处附近晚餐。'});
     })();
   </script>
 
