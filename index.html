@@ -1342,8 +1342,8 @@
           酒店
         </h3>
         <div class="hotel-card" id="hotel-card">
-          <h4 id="hotel-name"><span class="hotel-emoji">🏨</span> 已确认住宿锚点：华源圣地欣城74号楼 / 牧心酒店 / 智慧青年城A区</h4>
-          <p class="address" id="hotel-address">8/13 华源圣地欣城74号楼；8/14 牧心酒店；8/15–16 智慧青年城A区；8/17–19 暂按华源圣地欣城74号楼。</p>
+          <h4 id="hotel-name"><span class="hotel-emoji">🏨</span> 已确认住宿锚点：永乐阳光水岸 / 牧心酒店 / 智慧青年城A区</h4>
+          <p class="address" id="hotel-address">8/13 永乐阳光水岸（电梯房7楼）；8/14 牧心酒店；8/15–16 智慧青年城A区；8/17–19 暂按华源圣地欣城74号楼。</p>
           <p class="why" id="hotel-why">四处地址和所有相关车程已按高德 POI 重锚。8/17–19为暂定，若8/13体验不合适，只需替换库尔勒住宿锚点并重算后续车程。</p>
           <div class="links" id="hotel-links">
             <a href="#">高德</a>
@@ -3886,6 +3886,49 @@
         {from_idx:5,to_idx:6,mode:'driving',duration_min:130,distance_m:125671,description:'金沙滩 → 华源圣地欣城74号楼，高德实测约130分钟。',path:[[87.159385,42.055160],[86.145557,41.699612]],source:'amap-mcp',fare:{unit:'free',source:'computed',label:'自驾'}}
       ];
       poi(7,1,{time:'09:20',duration_min:10,note:'09:30出发；罗布人村寨是高温日，不宜再晚。'}); poi(7,2,{time:'10:55'}); poi(7,8,{time:'18:10',note:'约18:10回华源圣地欣城74号楼；20:00左右在住处附近晚餐。'});
+      // v4：8/13 改住永乐阳光水岸；高德重算首晚和次日进山段。Day 4 加入库车大馕城。
+      Object.assign(U, {
+        hotel: {
+          name: '已确认住宿锚点：永乐阳光水岸 / 牧心酒店 / 智慧青年城A区',
+          address: '8/13：巴音郭楞库尔勒市永乐阳光水岸（电梯房7楼）；8/14：牧心酒店；8/15–16：库车智慧青年城A区；8/17–19：暂按华源圣地欣城74号楼。',
+          why: '首晚已按永乐阳光水岸高德 POI 重锚；Day 2 进山首段随之重算。8/17–19仍暂按华源圣地欣城74号楼。'
+        },
+        vehicle: { name: '2023款大众揽巡330TSI豪华巡逸版', fuel: '95号汽油（以油箱盖和租车合同为准）', official_wltc_l_per_100km: 7.77, trip_budget_l_per_100km: 9.5, fuel_price_budget_cny_per_liter: 8.3, amap_route_driving_km: 1776.0, official_fuel_estimate_liter: 138.0, trip_fuel_budget_liter: 168.7, trip_fuel_budget_cny: 1400 }
+      });
+      poi(1,3,{time:'20:15',duration_min:40,name:'永乐阳光水岸（电梯房7楼）',lng:86.182247,lat:41.717800,note:'高德 POI 为永乐阳光水岸（机场路）；按电梯房7楼的实际门禁入住。取车点过来约9分钟。'});
+      poi(1,4,{time:'21:20',name:'孔雀河风景旅游带（可选）',lng:86.160011,lat:41.764157,note:'只在老人精神尚可时去河边平坦段短停10–15分钟；疲劳则直接在永乐阳光水岸休息。'});
+      poi(1,5,{time:'22:10',name:'返回永乐阳光水岸（电梯房7楼）',lng:86.182247,lat:41.717800,note:'回房整理第二天水、保暖层、证件和路餐，22:30前休息。'});
+      leg(1,2,3,{duration_min:9,distance_m:2695,description:'耀东方租车 → 永乐阳光水岸，高德实测约9分钟。',path:[[86.164017,41.702108],[86.182247,41.717800]]});
+      leg(1,3,4,{duration_min:23,distance_m:7942,description:'永乐阳光水岸 → 孔雀河，高德实测约23分钟；首晚若已疲劳可直接取消。',path:[[86.182247,41.717800],[86.160011,41.764157]]});
+      leg(1,4,5,{duration_min:21,distance_m:9402,description:'孔雀河 → 永乐阳光水岸，高德实测约21分钟。',path:[[86.160011,41.764157],[86.182247,41.717800]]});
+      poi(2,1,{name:'永乐阳光水岸（电梯房7楼）',lng:86.182247,lat:41.717800,note:'07:30早餐，08:00发车；午餐打包。'});
+      poi(2,2,{time:'09:16'}); poi(2,3,{time:'10:17'}); poi(2,4,{time:'14:55',duration_min:65,note:'14:55到游客中心；取票、如厕、穿保暖层，16:00上景交车。'});
+      leg(2,1,2,{duration_min:76,distance_m:99086,description:'永乐阳光水岸 → 和静服务区，高德实测约76分钟。',path:[[86.182247,41.717800],[86.217928,42.392925]]});
+      // Day 4：上午克孜尔千佛洞 + 红石林；午休后大馕城、王府和老城一路向西，晚餐约20:15开始。
+      day(4).theme='上午千佛洞 + 红石林，下午大馕城与适老 Citywalk';
+      day(4).pois=[
+        {idx:1,time:'09:25',name:'智慧青年城A区',cat:'hotel',lng:82.993866,lat:41.702190,duration_min:5,next_mode:'driving',note:'09:30出发；带身份证和水。',why:'上午石窟预约时段',price:{unit:'free',source:'computed',label:'早餐按订单'}},
+        {idx:2,time:'11:00',name:'克孜尔千佛洞',cat:'sight',lng:82.502624,lat:41.776424,duration_min:110,next_mode:'driving',note:'11:00跟官方讲解参观开放洞窟；这是必去项。老人只走中央开放区，遇台阶由一人陪同。',why:'固定必去项',price:{min:70,max:70,currency:'CNY',unit:'per_person',quantity:4,total_min:280,total_max:280,label:'门票参考',source:'ctrip-webfetch',source_ref:'既有公开票价参考'}},
+        {idx:3,time:'13:20',name:'克孜尔红石林（自驾近端）',cat:'sight',lng:82.536000,lat:41.928744,duration_min:70,next_mode:'driving',note:'优先自驾近端，只看假骆驼守门、近端雅丹与观景台；不走深栈道。进门前确认自驾票与门票是否叠加。',why:'不挤掉下午 Citywalk',price:{min:30,max:50,currency:'CNY',unit:'group',quantity:1,total_min:30,total_max:50,label:'自驾票/门票组合待窗口确认',source:'ctrip-webfetch',source_ref:'去哪儿票务页列门票20、自驾游票30、区间车10'}},
+        {idx:4,time:'16:05',name:'返回智慧青年城A区休息',cat:'hotel',lng:82.993866,lat:41.702190,duration_min:55,next_mode:'driving',note:'红石林回住处高德约93分钟；回房补水、简餐和午休至17:00。',why:'给85岁老人留恢复时间',price:{unit:'free',source:'computed',label:'午休'}},
+        {idx:5,time:'17:20',name:'库车大馕城',cat:'sight',lng:82.958675,lat:41.722481,duration_min:35,next_mode:'driving',note:'高德营业至20:00、最晚进入19:30。停车后看馕坑和馕陈列，买1–2个馕作翌日路餐；全程以平地为主。',why:'午休后的第一站，开放时间充足',price:{unit:'free',source:'amap-mcp',label:'参观不单独计费；馕按现场价自愿购买'}},
+        {idx:6,time:'18:15',name:'库车王府',cat:'sight',lng:82.920907,lat:41.718795,duration_min:45,next_mode:'driving',note:'夏季高德显示09:30–20:00；只走龟兹文化展区、王府展区和古城墙近端。',why:'由大馕城顺路切入老城',price:{min:55,max:55,currency:'CNY',unit:'per_person',quantity:4,total_min:220,total_max:220,label:'窗口票参考',source:'ctrip-webfetch',source_ref:'既有票价参考'}},
+        {idx:7,time:'19:05',name:'库车老城热斯坦广场',cat:'sight',lng:82.930631,lat:41.716573,duration_min:20,next_mode:'walking',note:'王府到广场高德约4分钟；在广场坐下休息、拍照，只走平整主路。',why:'Citywalk平缓起点',price:{unit:'free',source:'computed',label:'免费'}},
+        {idx:8,time:'19:35',name:'龟兹小巷',cat:'sight',lng:82.937788,lat:41.715543,duration_min:30,next_mode:'driving',note:'从广场沿人民路步行约668米，高德约9分钟；按适老节奏留10分钟，主巷短逛后折返，不钻支巷。',why:'控制连续步行',price:{unit:'free',source:'computed',label:'免费'}},
+        {idx:9,time:'20:15',name:'老城晚餐',cat:'food',lng:82.920102,lat:41.722098,duration_min:75,next_mode:'driving',note:'给老人配汤面、米饭和少油菜。',why:'按新疆晚餐节奏安排',price:{min:75,max:100,currency:'CNY',unit:'per_person',quantity:4,total_min:300,total_max:400,label:'晚餐',source:'amap-mcp',source_ref:'既有高德餐厅详情'}},
+        {idx:10,time:'21:55',name:'返回智慧青年城A区',cat:'hotel',lng:82.993866,lat:41.702190,duration_min:480,note:'晚餐后约23分钟回住处休息。',why:'结束全天',price:{unit:'free',source:'computed',label:'房费按实际订单'}}
+      ];
+      day(4).transports=[
+        {from_idx:1,to_idx:2,mode:'driving',duration_min:91,distance_m:82461,description:'智慧青年城A区 → 克孜尔千佛洞，高德实测约91分钟。',path:[[82.993866,41.702190],[82.502624,41.776424]],source:'amap-mcp',fare:{unit:'free',source:'computed',label:'自驾'}},
+        {from_idx:2,to_idx:3,mode:'driving',duration_min:30,distance_m:23862,description:'克孜尔千佛洞 → 克孜尔红石林，高德实测约30分钟。',path:[[82.502624,41.776424],[82.536000,41.928744]],source:'amap-mcp',fare:{unit:'free',source:'computed',label:'自驾'}},
+        {from_idx:3,to_idx:4,mode:'driving',duration_min:93,distance_m:69043,description:'红石林 → 智慧青年城A区，高德实测约93分钟。',path:[[82.536000,41.928744],[82.993866,41.702190]],source:'amap-mcp',fare:{unit:'free',source:'computed',label:'自驾'}},
+        {from_idx:4,to_idx:5,mode:'driving',duration_min:18,distance_m:5420,description:'智慧青年城A区 → 库车大馕城，高德实测约18分钟。',path:[[82.993866,41.702190],[82.958675,41.722481]],source:'amap-mcp',fare:{unit:'free',source:'computed',label:'自驾'}},
+        {from_idx:5,to_idx:6,mode:'driving',duration_min:19,distance_m:4498,description:'库车大馕城 → 库车王府，高德实测约19分钟。',path:[[82.958675,41.722481],[82.920907,41.718795]],source:'amap-mcp',fare:{unit:'free',source:'computed',label:'自驾'}},
+        {from_idx:6,to_idx:7,mode:'driving',duration_min:4,distance_m:992,description:'库车王府 → 热斯坦广场，高德实测约4分钟。',path:[[82.920907,41.718795],[82.930631,41.716573]],source:'amap-mcp',fare:{unit:'free',source:'computed',label:'自驾'}},
+        {from_idx:7,to_idx:8,mode:'walking',duration_min:10,distance_m:668,description:'热斯坦广场 → 龟兹小巷，高德步行约9分钟；按适老节奏留10分钟。',path:[[82.930631,41.716573],[82.937788,41.715543]],source:'amap-mcp',fare:{unit:'free',source:'computed',label:'步行'}},
+        {from_idx:8,to_idx:9,mode:'driving',duration_min:9,distance_m:1911,description:'龟兹小巷 → 老城晚餐，高德实测约9分钟。',path:[[82.937788,41.715543],[82.920102,41.722098]],source:'amap-mcp',fare:{unit:'free',source:'computed',label:'自驾'}},
+        {from_idx:9,to_idx:10,mode:'driving',duration_min:23,distance_m:8405,description:'老城晚餐 → 智慧青年城A区，高德实测约23分钟。',path:[[82.920102,41.722098],[82.993866,41.702190]],source:'amap-mcp',fare:{unit:'free',source:'computed',label:'自驾'}}
+      ];
     })();
   </script>
 
